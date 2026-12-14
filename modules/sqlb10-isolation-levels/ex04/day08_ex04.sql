@@ -1,0 +1,26 @@
+-- Session #1
+SELECT CURRENT_DATE, CURRENT_TIME::time;
+BEGIN;
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+SELECT * FROM pizzeria WHERE name = 'Pizza Hut';
+
+-- Session #2
+SELECT CURRENT_DATE, CURRENT_TIME::time;
+BEGIN;
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+UPDATE pizzeria SET rating = 3.0 WHERE name = 'Pizza Hut';
+COMMIT;
+SELECT CURRENT_DATE, CURRENT_TIME::time;
+
+-- Session #1
+SELECT CURRENT_DATE, CURRENT_TIME::time;
+SELECT * FROM pizzeria WHERE name = 'Pizza Hut'; 
+COMMIT;
+
+-- Session #1
+SELECT CURRENT_DATE, CURRENT_TIME::time;
+SELECT * FROM pizzeria WHERE name = 'Pizza Hut'; 
+
+-- Session #2
+SELECT CURRENT_DATE, CURRENT_TIME::time;
+SELECT * FROM pizzeria WHERE name = 'Pizza Hut';

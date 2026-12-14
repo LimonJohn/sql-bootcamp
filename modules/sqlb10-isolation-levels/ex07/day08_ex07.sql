@@ -1,0 +1,27 @@
+-- Session #1
+SELECT CURRENT_DATE, CURRENT_TIME::time;
+BEGIN;
+SHOW TRANSACTION ISOLATION LEVEL;
+UPDATE pizzeria SET rating = 1 WHERE id = 1;
+
+-- Session #2
+SELECT CURRENT_DATE, CURRENT_TIME::time;
+BEGIN;
+SHOW TRANSACTION ISOLATION LEVEL;
+UPDATE pizzeria SET rating = 2 WHERE id = 2;
+
+-- Session #1
+SELECT CURRENT_DATE, CURRENT_TIME::time;
+UPDATE pizzeria SET rating = 5 WHERE id = 2;
+
+-- Session #2
+SELECT CURRENT_DATE, CURRENT_TIME::time;
+UPDATE pizzeria SET rating = 5 WHERE id = 1;
+
+-- Session #1
+SELECT CURRENT_DATE, CURRENT_TIME::time;
+COMMIT; 
+
+-- Session #2
+SELECT CURRENT_DATE, CURRENT_TIME::time;
+COMMIT;
